@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Data/PlayerData", fileName ="PlayeData")]
+[CreateAssetMenu(menuName = "Data/" + nameof(PlayerData) , fileName = nameof(PlayerData))]
 public class PlayerData : ScriptableObject
 {
     public int Coins;

@@ -25,3 +25,4 @@ MonoBehaviour:
     m_Bits: 64
   <RobotName>k__BackingField: 8
   <RobotLevel>k__BackingField: 1
+  <Sprite>k__BackingField: {fileID: 21300000, guid: be4e067e80ccb40418ee4c5d2947417f, type: 3}

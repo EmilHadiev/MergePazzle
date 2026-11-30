@@ -1,9 +1,8 @@
 using Cysharp.Threading.Tasks;
-using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
 
-public class RobotSeter : MonoBehaviour
+public class RobotSeter : MonoBehaviour, IRobotSeter
 {
     [SerializeField] private RobotsName _robotName;
 
@@ -21,6 +20,11 @@ public class RobotSeter : MonoBehaviour
         _detector.CellSelected -= OnCellSelected;
     }
 
+    public void SetRobot(RobotsName robots)
+    {
+        _robotName = robots;
+    }
+
     private void OnCellSelected(Cell cell)
     {
         TryCreateRobot(cell).Forget();
@@ -31,7 +35,7 @@ public class RobotSeter : MonoBehaviour
         if (cell.IsFree(_robotName))
         {
             var robot = await _factory.CreateRobot(_robotName);
-            cell.TrySet(robot.transform, robot.Deleter);            
+            cell.TrySet(robot.transform, robot.Deleter);
             _container.Add(robot);
         }
     }

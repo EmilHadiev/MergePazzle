@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Data/" + nameof(RobotData), fileName = nameof(RobotData))]
@@ -15,6 +14,7 @@ public class RobotData : ScriptableObject, IRobotData
     [field: SerializeField] public LayerMask AttackTarget { get; private set; }
     [field: SerializeField] public RobotsName RobotName { get; private set; }
     [field: SerializeField] public int RobotLevel { get; private set; } = 1;
+    [field: SerializeField] public Sprite Sprite { get; private set; }
 
     private RobotStatsCalculator _statsCalculator;
 

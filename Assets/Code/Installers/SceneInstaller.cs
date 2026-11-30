@@ -1,13 +1,22 @@
+using UnityEngine;
 using Zenject;
 
 public class SceneInstaller : MonoInstaller
 {
+    [SerializeField] private RobotSeter _robotSeter;
+
     public override void InstallBindings()
     {
         BindFactory();
         BindCellDetector();
         BindCombatSystem();
         BindRobotContainer();
+        BindRobotSeter();
+    }
+
+    private void BindRobotSeter()
+    {
+        Container.BindInterfacesTo<RobotSeter>().FromInstance(_robotSeter).AsSingle();
     }
 
     private void BindCombatSystem()

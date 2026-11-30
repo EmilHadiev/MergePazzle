@@ -24,4 +24,5 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   <RobotName>k__BackingField: 0
-  RobotLevel: 1
+  <RobotLevel>k__BackingField: 1
+  <Sprite>k__BackingField: {fileID: 21300000, guid: fbb5cd7bf37b628479bd84c5c3c39651, type: 3}

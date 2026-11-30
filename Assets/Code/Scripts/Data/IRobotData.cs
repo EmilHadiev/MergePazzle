@@ -13,6 +13,7 @@ public interface IRobotData
     float StartHealth { get; }
     float StartPrice { get; }
     int RobotLevel { get; }
+    Sprite Sprite { get; }
 
     public void LevelUp();
     public float GetTotalHealth();
