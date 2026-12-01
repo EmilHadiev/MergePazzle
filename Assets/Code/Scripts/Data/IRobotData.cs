@@ -22,4 +22,5 @@ public interface IRobotData
     public float GetTotalDamage();
     public float GetSellingPrice();
     public float GetUpgradePrice();
+    public float GetTotalStability();
 }

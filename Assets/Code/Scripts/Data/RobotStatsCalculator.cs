@@ -3,9 +3,9 @@ public class RobotStatsCalculator
     private const float HalfCoefficient = 0.5f;
     private const float UpgradePriceCoefficent = 0.85f;
 
-    private readonly RobotData _data;
+    private readonly IRobotData _data;
 
-    public RobotStatsCalculator(RobotData data)
+    public RobotStatsCalculator(IRobotData data)
     {
         _data = data;
     }
@@ -17,6 +17,8 @@ public class RobotStatsCalculator
     public float GetSellingPrice() => GetValue(_data.StartPrice);
 
     public float GetTotalPrice() => GetValue(_data.StartPrice, UpgradePriceCoefficent);
+
+    public float GetTotalStability() => GetValue(_data.StartPoise);
 
     private float GetValue(float stat, float coefficent = HalfCoefficient) => stat * coefficent * _data.RobotLevel;
 }

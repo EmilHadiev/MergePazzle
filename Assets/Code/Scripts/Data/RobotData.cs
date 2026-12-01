@@ -34,4 +34,5 @@ public class RobotData : ScriptableObject, IRobotData
     public float GetTotalDamage() => _statsCalculator.GetDamage();
     public float GetSellingPrice() => _statsCalculator.GetSellingPrice();
     public float GetUpgradePrice() => _statsCalculator.GetTotalPrice();
+    public float GetTotalStability() => _statsCalculator.GetTotalStability();
 }
