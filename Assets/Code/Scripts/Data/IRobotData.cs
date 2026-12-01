@@ -12,6 +12,8 @@ public interface IRobotData
     float StartDamage { get; }
     float StartHealth { get; }
     float StartPrice { get; }
+    float StartPoise { get; }
+    float PoisePerSecond { get; }
     int RobotLevel { get; }
     Sprite Sprite { get; }
 

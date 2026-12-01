@@ -6,4 +6,5 @@
     IRobotUpgrader Upgrader { get; }
     IRobotDeleter Deleter { get; }
     RobotSide Side { get; }
+    IRobotStability Stability { get; }
 }

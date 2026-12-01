@@ -13,6 +13,7 @@ using Zenject;
 [RequireComponent(typeof(RobotUpgrader))]
 [RequireComponent(typeof(RobotDeleter))]
 [RequireComponent(typeof(RobotLifter))]
+[RequireComponent(typeof(RobotStability))]
 public class Robot : MonoBehaviour, IRobot
 {
     [SerializeField] private CharacterAnimator _animator;
@@ -21,6 +22,7 @@ public class Robot : MonoBehaviour, IRobot
     [SerializeField] private RobotsName _robotName;
     [SerializeField] private RobotUpgrader _upgrader;
     [SerializeField] private RobotDeleter _deleter;
+    [SerializeField] private RobotStability _stability;
 
     private RobotData _data;
 
@@ -33,6 +35,7 @@ public class Robot : MonoBehaviour, IRobot
 
     public RobotsName Name => _robotName;
     public RobotSide Side { get; private set; }
+    public IRobotStability Stability => _stability;
 
     private void OnValidate()
     {
@@ -41,6 +44,7 @@ public class Robot : MonoBehaviour, IRobot
         _mover ??= GetComponent<RobotMover>();
         _upgrader ??= GetComponent<RobotUpgrader>();
         _deleter ??= GetComponent<RobotDeleter>();
+        _stability ??= GetComponent<RobotStability>();
     }
 
     private void Awake()

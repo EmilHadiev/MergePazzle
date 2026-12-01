@@ -3,13 +3,13 @@
 [RequireComponent(typeof(DamageImpactView))]
 public class DamageTrigger : MonoBehaviour
 {
-    private ICharacterAnimator _animator;
     private IHealth _health;
+    private IRobotStability _stability;
 
     private void Awake()
     {
-        _animator = GetComponent<ICharacterAnimator>();
         _health = GetComponent<IHealth>();
+        _stability = GetComponent<IRobotStability>();
     }
 
     private void OnEnable()
@@ -24,6 +24,6 @@ public class DamageTrigger : MonoBehaviour
 
     private void OnDamageTaked(float damage)
     {
-        _animator.TakeDamageTrigger();
+        _stability.TryLostStability(damage);
     }
 }
