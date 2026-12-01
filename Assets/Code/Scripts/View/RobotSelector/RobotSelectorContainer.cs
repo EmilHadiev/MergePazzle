@@ -2,13 +2,20 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
 
+[RequireComponent(typeof(RobotSelectorBackgroundContainer))]
 public class RobotSelectorContainer : MonoBehaviour
 {
     [SerializeField] private RobotSelectorView _selectorView;
     [SerializeField] private Transform _container;
+    [SerializeField] private RobotSelectorBackgroundContainer _backgroundContainer;
 
     [Inject] private IFactory _factory;
     [Inject] private IEnumerable<RobotData> _data;
+
+    private void OnValidate()
+    {
+        _backgroundContainer ??= GetComponent<RobotSelectorBackgroundContainer>();
+    }
 
     private void Start()
     {
@@ -29,6 +36,8 @@ public class RobotSelectorContainer : MonoBehaviour
             return;
         }
 
+        List<RobotSelectorView> views = new List<RobotSelectorView>(10);
+
         foreach (RobotData data in _data)
         {
             GameObject instance = _factory.Create(_selectorView.gameObject, parent: _container);
@@ -38,6 +47,10 @@ public class RobotSelectorContainer : MonoBehaviour
 
             if (instance.TryGetComponent(out RobotSelectorView view))
                 view.SetRobotName(data);
+
+            views.Add(view);
         }
+
+        _backgroundContainer.Add(views);
     }
 }
