@@ -18,7 +18,7 @@ MonoBehaviour:
   <AttackRadius>k__BackingField: 1
   <StartAttackSpeed>k__BackingField: 2
   <StartPoise>k__BackingField: 6
-  <PoisePerSecond>k__BackingField: 0.24
+  <PoisePerSecond>k__BackingField: 0.2
   <MoveSpeed>k__BackingField: 2
   <StartPrice>k__BackingField: 30
   <AttackType>k__BackingField: 1

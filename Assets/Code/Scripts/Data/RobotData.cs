@@ -5,6 +5,8 @@ public class RobotData : ScriptableObject, IRobotData
 {
     private const float StabilityPerHealth = 0.2f;
     private const float RegenPerStability = 0.04f;
+    private const float HighHealthThreshold = 40f;
+    private const float HighHealthPenaltyPerPoint = 0.003f;
 
     [field: SerializeField] public float StartHealth { get; private set; }
     [field: SerializeField] public float StartDamage { get; private set; }
@@ -30,8 +32,14 @@ public class RobotData : ScriptableObject, IRobotData
 
     private void OnValidate()
     {
-        StartPoise = StartHealth * StabilityPerHealth;
-        PoisePerSecond = StartPoise * RegenPerStability;
+        float highHealthPenalty = 1f + Mathf.Max(0f, StartHealth - HighHealthThreshold) * HighHealthPenaltyPerPoint;
+        StartPoise = TruncateToOneDecimal(StartHealth * StabilityPerHealth / highHealthPenalty);
+        PoisePerSecond = TruncateToOneDecimal(StartPoise * RegenPerStability);
+    }
+
+    private static float TruncateToOneDecimal(float value)
+    {
+        return Mathf.Floor(value * 10f) / 10f;
     }
 
     public void LevelUp()
