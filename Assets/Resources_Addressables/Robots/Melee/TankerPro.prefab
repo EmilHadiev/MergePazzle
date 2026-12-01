@@ -167,6 +167,7 @@ GameObject:
   - component: {fileID: 9222463498153401101}
   - component: {fileID: 5602609359035891409}
   - component: {fileID: 3724844391234041812}
+  - component: {fileID: 2774706274017031168}
   m_Layer: 6
   m_Name: TankerPro
   m_TagString: Untagged
@@ -1712,3 +1713,16 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6503053274908835534, guid: 6c938fd3c05438b4a8b67099dc5e78d6, type: 3}
   m_PrefabInstance: {fileID: 9158962655324488929}
   m_PrefabAsset: {fileID: 0}
+
+--- !u!114 &2774706274017031168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1476446092588501957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7351522942fa44f99fdf3649120689, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

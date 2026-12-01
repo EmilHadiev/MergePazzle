@@ -3,6 +3,9 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Data/" + nameof(RobotData), fileName = nameof(RobotData))]
 public class RobotData : ScriptableObject, IRobotData
 {
+    private const float StabilityPerHealth = 0.2f;
+    private const float RegenPerStability = 0.04f;
+
     [field: SerializeField] public float StartHealth { get; private set; }
     [field: SerializeField] public float StartDamage { get; private set; }
     [field: SerializeField] public float AttackRange { get; private set; } = 3f;
@@ -23,6 +26,12 @@ public class RobotData : ScriptableObject, IRobotData
     private void Awake()
     {
         _statsCalculator = new RobotStatsCalculator(this);
+    }
+
+    private void OnValidate()
+    {
+        StartPoise = StartHealth * StabilityPerHealth;
+        PoisePerSecond = StartPoise * RegenPerStability;
     }
 
     public void LevelUp()

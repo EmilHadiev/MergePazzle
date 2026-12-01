@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 
 [RequireComponent(typeof(DamageImpactView))]
+[RequireComponent(typeof(RobotStability))]
 public class DamageTrigger : MonoBehaviour
 {
     private IHealth _health;
@@ -10,6 +11,9 @@ public class DamageTrigger : MonoBehaviour
     {
         _health = GetComponent<IHealth>();
         _stability = GetComponent<IRobotStability>();
+
+        if (_stability == null)
+            _stability = gameObject.AddComponent<RobotStability>();
     }
 
     private void OnEnable()

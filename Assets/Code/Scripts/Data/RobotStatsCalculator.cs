@@ -18,7 +18,7 @@ public class RobotStatsCalculator
 
     public float GetTotalPrice() => GetValue(_data.StartPrice, UpgradePriceCoefficent);
 
-    public float GetTotalStability() => GetValue(_data.StartPoise);
+    public float GetTotalStability() => _data.StartPoise * _data.RobotLevel;
 
     private float GetValue(float stat, float coefficent = HalfCoefficient) => stat * coefficent * _data.RobotLevel;
 }

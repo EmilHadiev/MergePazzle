@@ -182,6 +182,7 @@ GameObject:
   - component: {fileID: 3367942223136442055}
   - component: {fileID: 8481807062246620010}
   - component: {fileID: 2119258658586878358}
+  - component: {fileID: 7936013856785002496}
   m_Layer: 6
   m_Name: Tanker
   m_TagString: Untagged
@@ -1746,3 +1747,16 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6503053274908835534, guid: 6c938fd3c05438b4a8b67099dc5e78d6, type: 3}
   m_PrefabInstance: {fileID: 3079490156429944568}
   m_PrefabAsset: {fileID: 0}
+
+--- !u!114 &7936013856785002496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1753061701879266108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7351522942fa44f99fdf3649120689, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

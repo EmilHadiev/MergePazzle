@@ -681,6 +681,7 @@ GameObject:
   - component: {fileID: 8145611488922549722}
   - component: {fileID: 8286938465802904864}
   - component: {fileID: 5587414700049465126}
+  - component: {fileID: 1597624730129077248}
   m_Layer: 6
   m_Name: SpeedsterTurbo
   m_TagString: Untagged
@@ -2487,3 +2488,16 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6503053274908835534, guid: 6c938fd3c05438b4a8b67099dc5e78d6, type: 3}
   m_PrefabInstance: {fileID: 6116105866390733413}
   m_PrefabAsset: {fileID: 0}
+
+--- !u!114 &1597624730129077248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4525749420853626858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7351522942fa44f99fdf3649120689, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

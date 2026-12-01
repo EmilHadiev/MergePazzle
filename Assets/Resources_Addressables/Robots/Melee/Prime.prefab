@@ -92,6 +92,7 @@ GameObject:
   - component: {fileID: 8227531099650896366}
   - component: {fileID: 9222517357336549874}
   - component: {fileID: 1352945906695815244}
+  - component: {fileID: 7833976831014372352}
   m_Layer: 6
   m_Name: Prime
   m_TagString: Untagged
@@ -1935,3 +1936,16 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 910799629096109041, guid: 81ac1d4ab6c29164bb541af0c680bd8c, type: 3}
   m_PrefabInstance: {fileID: 8020023433224295045}
   m_PrefabAsset: {fileID: 0}
+
+--- !u!114 &7833976831014372352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2329216146640503347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7351522942fa44f99fdf3649120689, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

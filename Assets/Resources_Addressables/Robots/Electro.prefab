@@ -501,6 +501,7 @@ GameObject:
   - component: {fileID: 7486310439764223355}
   - component: {fileID: 530811256274987265}
   - component: {fileID: 717844500352584331}
+  - component: {fileID: 2921283569166622720}
   m_Layer: 6
   m_Name: Electro
   m_TagString: Untagged
@@ -1725,3 +1726,16 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 910799629096109041, guid: 81ac1d4ab6c29164bb541af0c680bd8c, type: 3}
   m_PrefabInstance: {fileID: 8669955403102547591}
   m_PrefabAsset: {fileID: 0}
+
+--- !u!114 &2921283569166622720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3799440042754427360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7351522942fa44f99fdf3649120689, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
