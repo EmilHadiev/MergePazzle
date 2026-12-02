@@ -9,6 +9,7 @@ public class BulletHider : MonoBehaviour
     [SerializeField] private int _lifeTime = 5;
 
     private CancellationTokenSource _cts;
+    private IRobot _owner;
 
     private void OnValidate()
     {
@@ -33,9 +34,28 @@ public class BulletHider : MonoBehaviour
         _cts?.Dispose();
     }
 
+    public void SetOwner(IRobot owner)
+    {
+        _owner = owner;
+    }
+
     private void OnEntered(Collider collider)
     {
+        if (IsAlly(collider))
+            return;
+
         Hide();
+    }
+
+    private bool IsAlly(Collider collider)
+    {
+        if (_owner == null)
+            return false;
+
+        if (collider.TryGetComponent(out IRobot anotherRobot))
+            return _owner.Side == anotherRobot.Side;
+
+        return false;
     }
 
     private async UniTask HideWithDelay()

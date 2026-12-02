@@ -16,11 +16,13 @@ public class BulletStorage : MonoBehaviour, IBulletStorage
 
     private List<Bullet> _bullets;
     private IRobotData _robotData;
+    private IRobot _robot;
 
     private void Start()
     {
         _bullets = new List<Bullet>(_poolSize);
-        _robotData = GetComponent<IRobot>().Data;
+        _robot = GetComponent<IRobot>();
+        _robotData = _robot.Data;
         CreateBullets().Forget();
     }
 
@@ -32,7 +34,7 @@ public class BulletStorage : MonoBehaviour, IBulletStorage
             var particle = await _factory.CreateAsyncParticle(_bulletName.ToString(), bullet.ParticlePosition);
             _bullets.Add(bullet);
 
-            bullet.SetData(_robotData);
+            bullet.SetData(_robotData, _robot);
             bullet.gameObject.SetActive(false);
         }
     }

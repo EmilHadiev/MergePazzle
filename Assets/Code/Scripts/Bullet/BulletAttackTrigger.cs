@@ -5,6 +5,7 @@ public class BulletAttackTrigger : MonoBehaviour
     [SerializeField] private TriggerObserver _observer;
 
     private IRobotData _data;
+    private IRobot _owner;
 
     private void OnValidate()
     {
@@ -22,13 +23,17 @@ public class BulletAttackTrigger : MonoBehaviour
         _observer.UnLock();
     }
 
-    public void SetDamage(IRobotData robotData)
+    public void SetDamage(IRobotData data, IRobot owner)
     {
-        _data = robotData;
+        _data = data;
+        _owner = owner;
     }
 
     private void OnEntered(Collider collider)
     {
+        if (IsAlly(collider))
+            return;
+
         if (collider.TryGetComponent(out IHealth health))
         {
             if (_data == null)
@@ -44,5 +49,16 @@ public class BulletAttackTrigger : MonoBehaviour
         {
             impactView.Play(collider.ClosestPoint(transform.position));
         }
+    }
+
+    private bool IsAlly(Collider collider)
+    {
+        if (_owner == null)
+            return false;
+
+        if (collider.TryGetComponent(out IRobot anotherRobot))
+            return anotherRobot.Side == _owner.Side;
+
+        return false;
     }
 }

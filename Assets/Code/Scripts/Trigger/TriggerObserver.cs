@@ -5,7 +5,7 @@ using UnityEngine;
 [RequireComponent(typeof(SphereCollider))]
 public class TriggerObserver : MonoBehaviour
 {
-    private static readonly Predicate<Collider> IsDestroyed = collider => collider == null;
+    private readonly Predicate<Collider> IsDestroyed = collider => collider == null;
 
     public event Action<Collider> Entered;
     public event Action<Collider> Exited;

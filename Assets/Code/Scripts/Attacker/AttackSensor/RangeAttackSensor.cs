@@ -3,8 +3,9 @@ using UnityEngine;
 
 public class RangeAttackSensor : AttackSensor
 {
-    private const int MaxTargets = 1;
+    private const int MaxTargets = 16;
 
+    private IRobot _owner;
     private IRobotData _data;
     private RaycastHit[] _hits;
     private Collider _currentTarget;
@@ -17,8 +18,8 @@ public class RangeAttackSensor : AttackSensor
 
     private void Start()
     {
-        var robot = GetComponentInParent<IRobot>();
-        _data = robot.Data;
+        _owner = GetComponentInParent<IRobot>();
+        _data = _owner.Data;
         _hits = new RaycastHit[MaxTargets];
     }
 
@@ -40,18 +41,44 @@ public class RangeAttackSensor : AttackSensor
         Ray ray = new Ray(transform.position, transform.forward);
         int count = Physics.RaycastNonAlloc(ray, _hits, _data.AttackRange, _data.AttackTarget);
 
-        if (count > 0)
+        Collider nearestEnemy = null;
+        float nearestDistance = float.MaxValue;
+
+        for (int i = 0; i < count; i++)
         {
-            foreach (var target in _hits)
+            Collider hit = _hits[i].collider;
+
+            if (hit == null || IsAlly(hit))
+                continue;
+
+            if (_hits[i].distance < nearestDistance)
             {
-                _currentTarget = target.collider;
-                OnTargetDetected(_currentTarget);
+                nearestDistance = _hits[i].distance;
+                nearestEnemy = hit;
             }
         }
-        else
+
+        if (nearestEnemy == null)
         {
             OnTargetLost(_currentTarget);
+            return;
         }
+
+        if (_currentTarget == nearestEnemy && _isTargetFound)
+            return;
+
+        OnTargetLost(_currentTarget);
+        _currentTarget = nearestEnemy;
+        OnTargetDetected(_currentTarget);
+    }
+
+    private bool IsAlly(Collider collider)
+    {
+        if (_owner == null)
+            return false;
+
+        IRobot robot = collider.GetComponentInParent<IRobot>();
+        return robot != null && robot.Side == _owner.Side;
     }
 
     protected override void OnTargetDetected(Collider target)
