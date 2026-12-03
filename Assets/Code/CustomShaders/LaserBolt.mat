@@ -29,13 +29,14 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _CorePower: 1.5
-    - _CoreWidth: 0.42
-    - _EndSoftness: 0.08
+    - _CorePower: 1.2
+    - _CoreWidth: 0.5
+    - _EndSoftness: 0.25
     - _ForwardOffset: 0
-    - _GlowWidth: 0.9
-    - _Intensity: 5
-    - _PulseAmount: 0.08
+    - _GlowWidth: 1
+    - _HotCore: 0.7
+    - _Intensity: 20
+    - _PulseAmount: 0.12
     - _PulseFrequency: 14
     - _PulseSpeed: 30
     m_Colors:
