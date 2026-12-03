@@ -23,11 +23,15 @@ public class RobotData : ScriptableObject, IRobotData
     [field: SerializeField] public float PoisePerSecond { get; private set; }
     [field: SerializeField] public Sprite Sprite { get; private set; }
 
+    // Сколько монет реально потрачено на покупку и все апгрейды робота.
+    public int TotalSpent { get; private set; }
+
     private RobotStatsCalculator _statsCalculator;
 
     private void Awake()
     {
         _statsCalculator = new RobotStatsCalculator(this);
+        TotalSpent = StartPrice;
     }
 
     private void OnValidate()
@@ -42,8 +46,9 @@ public class RobotData : ScriptableObject, IRobotData
         return Mathf.Floor(value * 10f) / 10f;
     }
 
-    public void LevelUp()
+    public void LevelUp(int paidPrice)
     {
+        TotalSpent += paidPrice;
         RobotLevel++;
     }
 

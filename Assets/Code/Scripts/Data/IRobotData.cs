@@ -15,9 +15,10 @@ public interface IRobotData
     float StartPoise { get; }
     float PoisePerSecond { get; }
     int RobotLevel { get; }
+    int TotalSpent { get; }
     Sprite Sprite { get; }
 
-    public void LevelUp();
+    public void LevelUp(int paidPrice);
     public float GetTotalHealth();
     public float GetTotalDamage();
     public int GetSellingPrice();

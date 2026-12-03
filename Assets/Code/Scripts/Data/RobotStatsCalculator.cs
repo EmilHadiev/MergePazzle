@@ -1,5 +1,3 @@
-using System;
-
 public class RobotStatsCalculator
 {
     private const float HalfCoefficient = 0.5f;
@@ -16,7 +14,7 @@ public class RobotStatsCalculator
 
     public float GetDamage() => GetValue(_data.StartDamage);
 
-    public int GetSellingPrice() => Convert.ToInt32(GetValue(_data.StartPrice, 1));
+    public int GetSellingPrice() => _data.TotalSpent;
 
     public float GetTotalPrice() => GetValue(_data.StartPrice, UpgradePriceCoefficent);
 

@@ -21,13 +21,14 @@ public class RobotUpgrader : MonoBehaviour, IRobotUpgrader
 
         if (_coinsStorage.TrySpend(price))
         {
-            LevelUp();
+            // Запоминаем фактически списанную цену для полного возврата при продаже.
+            LevelUp(price);
             Upgraded?.Invoke();
         }
     }
 
-    private void LevelUp()
+    private void LevelUp(int paidPrice)
     {
-        _data.LevelUp();
+        _data.LevelUp(paidPrice);
     }
 }
