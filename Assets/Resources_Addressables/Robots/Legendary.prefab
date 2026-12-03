@@ -978,7 +978,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4924c23fb0ab267478817cd46176a9c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _bulletName: 0
+  _bulletName: 1
   _bulletTemplate: {fileID: 2544990211491169302, guid: 86e600982ba8aee4280419215314178c, type: 3}
   _spawnPositions:
   - {fileID: 3830661192710082142}

@@ -1,4 +1,5 @@
 ﻿public enum BulletNames
 {
-    Fireball
+    Fireball,
+    Laser
 }

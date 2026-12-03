@@ -29,7 +29,7 @@ public class RobotSelectorView : MonoBehaviour, IPointerDownHandler
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        _seter.SetRobot(_data.RobotName);
+        _seter.SetRobot(_data.RobotName, _data.StartPrice);
         Selected?.Invoke();
         _background.enabled = true;
     }

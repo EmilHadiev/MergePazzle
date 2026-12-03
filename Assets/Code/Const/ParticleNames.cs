@@ -10,5 +10,6 @@
     ShotImpact,
     DamageParticle,
     TakeDamageImpact,
-    Smoke
+    Smoke,
+    Laser
 }

@@ -1,4 +1,4 @@
 ﻿public interface IRobotSeter
 {
-    void SetRobot(RobotsName robots);
+    void SetRobot(RobotsName robots, int robotPrice);
 }

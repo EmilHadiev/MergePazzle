@@ -11,7 +11,7 @@ public interface IRobotData
     float StartAttackSpeed { get; }
     float StartDamage { get; }
     float StartHealth { get; }
-    float StartPrice { get; }
+    int StartPrice { get; }
     float StartPoise { get; }
     float PoisePerSecond { get; }
     int RobotLevel { get; }
@@ -20,7 +20,7 @@ public interface IRobotData
     public void LevelUp();
     public float GetTotalHealth();
     public float GetTotalDamage();
-    public float GetSellingPrice();
+    public int GetSellingPrice();
     public float GetUpgradePrice();
     public float GetTotalStability();
 }

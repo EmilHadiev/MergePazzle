@@ -4,6 +4,7 @@ using Zenject;
 public class DeathObserver : MonoBehaviour
 {
     [Inject] private readonly IRobotContainer _container;
+    [Inject] private readonly ICoinsStorage _coinsStorage;
 
     private IHealth _health;
     private ICharacterAnimator _animator;
@@ -31,6 +32,7 @@ public class DeathObserver : MonoBehaviour
     {
         _container.Remove(_robot);
         _animator.DieTrigger();
+        _coinsStorage.Add(_robot.Data.GetSellingPrice());
     }
 
     private void Died()
