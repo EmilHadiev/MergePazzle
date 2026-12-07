@@ -483,8 +483,9 @@ GameObject:
   m_Component:
   - component: {fileID: 105509867}
   - component: {fileID: 105509866}
+  - component: {fileID: 105509868}
   m_Layer: 0
-  m_Name: TMPEntryPoint
+  m_Name: SceneEntryPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -518,6 +519,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &105509868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 105509865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33650eac7d509b0468afcf566c8590da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _startCombatButton: {fileID: 570784886}
 --- !u!1 &150590991
 GameObject:
   m_ObjectHideFlags: 0
@@ -1106,7 +1120,7 @@ GameObject:
   - component: {fileID: 570784887}
   - component: {fileID: 570784886}
   m_Layer: 5
-  m_Name: StartButton
+  m_Name: StartCombatButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -11,6 +11,7 @@ public class RobotSelectorContainer : MonoBehaviour
 
     [Inject] private IFactory _factory;
     [Inject] private IEnumerable<RobotData> _data;
+    [Inject] private ICombatSystem _combatSystem;
 
     private void OnValidate()
     {
@@ -20,6 +21,14 @@ public class RobotSelectorContainer : MonoBehaviour
     private void Start()
     {
         CreateSelectors();
+        _combatSystem.CombatEnded += Show;
+        _combatSystem.CombatStarted += Hide;
+    }
+
+    private void OnDestroy()
+    {
+        _combatSystem.CombatEnded -= Show;
+        _combatSystem.CombatStarted -= Hide;
     }
 
     private void CreateSelectors()
@@ -52,5 +61,15 @@ public class RobotSelectorContainer : MonoBehaviour
         }
 
         _backgroundContainer.Add(views);
+    }
+
+    private void Hide()
+    {
+        gameObject.SetActive(false);
+    }
+
+    private void Show()
+    {
+        gameObject.SetActive(true);
     }
 }

@@ -17,6 +17,8 @@ public class Cell : MonoBehaviour
     private float _yAngle;
     private RobotSide _side;
 
+    public RobotSide Side => _side;
+
     private void OnValidate()
     {
         _colorChanger ??= GetComponent<MaterialColorChanger>();

@@ -12,6 +12,12 @@ public class SceneInstaller : MonoInstaller
         BindCombatSystem();
         BindRobotContainer();
         BindRobotSeter();
+        BindRobotTracker();
+    }
+
+    private void BindRobotTracker()
+    {
+        Container.BindInterfacesTo<RobotTracker>().AsSingle().NonLazy();
     }
 
     private void BindRobotSeter()

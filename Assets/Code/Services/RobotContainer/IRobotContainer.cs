@@ -1,9 +1,12 @@
-using System.Collections.Generic;
+using System;
 
 public interface IRobotContainer
 {
-    IReadOnlyList<IRobot> Robots { get; }
+    public event Action LeftContainerEmpty;
+    public event Action RightContainerEmpty;
 
     public void Add(IRobot robot);
     public void Remove(IRobot robot);
+
+    public void SwitchState<T>() where T : IRobotBehaviourState;
 }

@@ -1,20 +1,11 @@
-using System.Collections;
-using UnityEngine;
+using System;
 
 public class CombatSystem : ICombatSystem
 {
-    private readonly IRobotContainer _robotContainer;
+    public event Action CombatStarted;
+    public event Action CombatEnded;
 
-    public CombatSystem(IRobotContainer robotContainer)
-    {
-        _robotContainer = robotContainer;
-    }
+    public void StartCombat() => CombatStarted?.Invoke();
 
-    public void StartCombat()
-    {
-        foreach (var robot in _robotContainer.Robots)
-        {
-            robot.StateMachine.SwitchTo<RobotMoveState>();
-        }
-    }
+    public void StopCombat() => CombatEnded?.Invoke();
 }
