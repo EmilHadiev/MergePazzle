@@ -1,8 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
 using System.Globalization;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class RobotSelectorRender : MonoBehaviour
 {
@@ -11,25 +11,41 @@ public class RobotSelectorRender : MonoBehaviour
     [SerializeField] private TMP_Text _attackSpeed;
     [SerializeField] private TMP_Text _range;
     [SerializeField] private TMP_Text _melee;
+    [SerializeField] private TMP_Text _price;
+    [SerializeField] private Image _attackType;
+    [SerializeField] private Sprite _rangeSprite;
+    [SerializeField] private Sprite _meleeSprite;
 
-    private void Start()
+    private void Awake()
     {
-        _range.gameObject.SetActive(false);
-        _melee.gameObject.SetActive(false);
+        SetActive(_range, false);
+        SetActive(_melee, false);
+        SetActive(_attackType, false);
     }
 
     public void SetData(IRobotData data)
     {
-        _health.text = data.GetTotalHealth().ToString();
+        if (data == null)
+        {
+            Debug.LogError($"{nameof(RobotSelectorRender)}: data is null", this);
+            return;
+        }
+
+        if (_health == null || _damage == null || _attackSpeed == null)
+        {
+            Debug.LogError($"{nameof(RobotSelectorRender)}: text references are not assigned", this);
+            return;
+        }
+
+        _health.text = Convert.ToInt32(data.GetTotalHealth()).ToString();
         _damage.text = data.GetTotalDamage().ToString();
         _attackSpeed.text = GetTotalAttackSpeed(data.StartAttackSpeed);
+        _price.text = data.StartPrice.ToString();
         ShowAttackType(data.AttackType);
     }
 
     private string GetTotalAttackSpeed(float attackSpeed)
     {
-        // StartAttackSpeed задаётся как интервал между атаками в секундах.
-        // Для отображения переводим его в количество атак в секунду.
         if (attackSpeed <= 0f || float.IsNaN(attackSpeed) || float.IsInfinity(attackSpeed))
             return "-";
 
@@ -39,14 +55,53 @@ public class RobotSelectorRender : MonoBehaviour
 
     private void ShowAttackType(AttackType attackType)
     {
+        SetActive(_range, false);
+        SetActive(_melee, false);
+
         switch (attackType)
         {
             case AttackType.Range:
-                _range.gameObject.SetActive(true);
+                SetActive(_range, true);
+                SetAttackTypeSprite(_rangeSprite);
                 break;
             case AttackType.Melee:
-                _melee.gameObject.SetActive(true);
+                SetActive(_melee, true);
+                SetAttackTypeSprite(_meleeSprite);
+                break;
+            default:
+                Debug.LogError(nameof(attackType), this);
                 break;
         }
+    }
+
+    private void SetAttackTypeSprite(Sprite sprite)
+    {
+        if (_attackType == null)
+        {
+            Debug.LogError($"{nameof(RobotSelectorRender)}: {nameof(_attackType)} is not assigned", this);
+            return;
+        }
+
+        if (sprite == null)
+        {
+            Debug.LogError($"{nameof(RobotSelectorRender)}: attack type sprite is not assigned", this);
+            return;
+        }
+
+        _attackType.gameObject.SetActive(true);
+        _attackType.enabled = true;
+        _attackType.sprite = sprite;
+    }
+
+    private static void SetActive(TMP_Text text, bool active)
+    {
+        if (text != null)
+            text.gameObject.SetActive(active);
+    }
+
+    private static void SetActive(Image image, bool active)
+    {
+        if (image != null)
+            image.gameObject.SetActive(active);
     }
 }

@@ -4,6 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Zenject;
 
+[RequireComponent(typeof(RobotSelectorRender))]
 public class RobotSelectorView : MonoBehaviour, IPointerDownHandler
 {
     [SerializeField] private RobotsName _robotName;

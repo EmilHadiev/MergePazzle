@@ -57,6 +57,9 @@ public class RobotSelectorContainer : MonoBehaviour
             if (instance.TryGetComponent(out RobotSelectorView view))
                 view.SetRobotName(data);
 
+            if (instance.TryGetComponent(out RobotSelectorRender render))
+                render.SetData(data);
+
             views.Add(view);
         }
 
