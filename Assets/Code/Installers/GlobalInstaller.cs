@@ -11,6 +11,12 @@ public class GlobalInstaller : MonoInstaller
         BindAddressablesService();
         BindRobotsData();
         BindMoneyStorage();
+        BindEnvirData();
+    }
+
+    private void BindEnvirData()
+    {
+        Container.BindInterfacesTo<EnvirData>().AsSingle();
     }
 
     private void BindMoneyStorage()
