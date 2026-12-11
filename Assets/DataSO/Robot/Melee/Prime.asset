@@ -17,8 +17,6 @@ MonoBehaviour:
   <AttackRange>k__BackingField: 1.5
   <AttackRadius>k__BackingField: 1.5
   <StartAttackSpeed>k__BackingField: 2
-  <StartPoise>k__BackingField: 16.9
-  <PoisePerSecond>k__BackingField: 0.6
   <MoveSpeed>k__BackingField: 2
   <StartPrice>k__BackingField: 50
   <AttackType>k__BackingField: 1
@@ -27,4 +25,14 @@ MonoBehaviour:
     m_Bits: 64
   <RobotName>k__BackingField: 4
   <RobotLevel>k__BackingField: 1
+  <StartPoise>k__BackingField: 16.9
+  <PoisePerSecond>k__BackingField: 0.6
   <Sprite>k__BackingField: {fileID: 21300000, guid: 272989cd50d9ea14e99568c0b81dd38e, type: 3}
+  _translater:
+    _description:
+    - LangCode: ru
+      Description: "\u041F\u0440\u0430\u0439\u043C"
+    - LangCode: en
+      Description: Prime
+    - LangCode: tr
+      Description: Prime

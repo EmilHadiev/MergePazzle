@@ -17,8 +17,6 @@ MonoBehaviour:
   <AttackRange>k__BackingField: 10
   <AttackRadius>k__BackingField: 1
   <StartAttackSpeed>k__BackingField: 1.4
-  <StartPoise>k__BackingField: 7.2
-  <PoisePerSecond>k__BackingField: 0.2
   <MoveSpeed>k__BackingField: 2
   <StartPrice>k__BackingField: 50
   <AttackType>k__BackingField: 0
@@ -27,4 +25,14 @@ MonoBehaviour:
     m_Bits: 64
   <RobotName>k__BackingField: 3
   <RobotLevel>k__BackingField: 1
+  <StartPoise>k__BackingField: 7.2
+  <PoisePerSecond>k__BackingField: 0.2
   <Sprite>k__BackingField: {fileID: 21300000, guid: e8645c1a584c08546aeaef21a5315781, type: 3}
+  _translater:
+    _description:
+    - LangCode: ru
+      Description: "\u041B\u0435\u0433\u0435\u043D\u0434\u0430"
+    - LangCode: en
+      Description: Legendary
+    - LangCode: tr
+      Description: Efsane

@@ -24,4 +24,5 @@ public interface IRobotData
     public int GetSellingPrice();
     public float GetUpgradePrice();
     public float GetTotalStability();
+    public string GetName(string langCode);
 }

@@ -3,18 +3,21 @@ using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Zenject;
 
 public class RobotSelectorRender : MonoBehaviour
 {
     [SerializeField] private TMP_Text _health;
     [SerializeField] private TMP_Text _damage;
-    [SerializeField] private TMP_Text _attackSpeed;
     [SerializeField] private TMP_Text _range;
     [SerializeField] private TMP_Text _melee;
     [SerializeField] private TMP_Text _price;
+    [SerializeField] private TMP_Text _name;
     [SerializeField] private Image _attackType;
     [SerializeField] private Sprite _rangeSprite;
     [SerializeField] private Sprite _meleeSprite;
+
+    [Inject] private IEnvirData _data;
 
     private void Awake()
     {
@@ -31,15 +34,17 @@ public class RobotSelectorRender : MonoBehaviour
             return;
         }
 
-        if (_health == null || _damage == null || _attackSpeed == null)
+        if (_health == null || _damage == null || _name == null)
         {
             Debug.LogError($"{nameof(RobotSelectorRender)}: text references are not assigned", this);
             return;
         }
 
         _health.text = Convert.ToInt32(data.GetTotalHealth()).ToString();
-        _damage.text = data.GetTotalDamage().ToString();
-        _attackSpeed.text = GetTotalAttackSpeed(data.StartAttackSpeed);
+        _damage.text = GetDPS(data.GetTotalDamage(), data.StartAttackSpeed);
+        _name.text = data.GetName(_data.Language);
+        Debug.Log(_data.Language + " lang");
+        //_attackSpeed.text = GetDPS(data.GetTotalDamage(), data.StartAttackSpeed);
         _price.text = data.StartPrice.ToString();
         ShowAttackType(data.AttackType);
     }
@@ -51,6 +56,20 @@ public class RobotSelectorRender : MonoBehaviour
 
         float attacksPerSecond = 1f / attackSpeed;
         return attacksPerSecond.ToString("0.0", CultureInfo.InvariantCulture);
+    }
+
+    private string GetDPS(float damage, float attackSpeed)
+    {
+        // StartAttackSpeed — интервал между атаками в секундах,
+        // поэтому DPS = урон за атаку / интервал.
+        if (damage <= 0f || float.IsNaN(damage) || float.IsInfinity(damage))
+            return $"{damage}";
+
+        if (attackSpeed <= 0f || float.IsNaN(attackSpeed) || float.IsInfinity(attackSpeed))
+            return $"{damage}";
+
+        float dps = damage / attackSpeed;
+        return dps.ToString("0.0", CultureInfo.InvariantCulture);
     }
 
     private void ShowAttackType(AttackType attackType)
@@ -93,13 +112,13 @@ public class RobotSelectorRender : MonoBehaviour
         _attackType.sprite = sprite;
     }
 
-    private static void SetActive(TMP_Text text, bool active)
+    private void SetActive(TMP_Text text, bool active)
     {
         if (text != null)
             text.gameObject.SetActive(active);
     }
 
-    private static void SetActive(Image image, bool active)
+    private void SetActive(Image image, bool active)
     {
         if (image != null)
             image.gameObject.SetActive(active);

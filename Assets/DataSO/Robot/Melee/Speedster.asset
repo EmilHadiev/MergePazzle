@@ -17,8 +17,6 @@ MonoBehaviour:
   <AttackRange>k__BackingField: 1.5
   <AttackRadius>k__BackingField: 1
   <StartAttackSpeed>k__BackingField: 2
-  <StartPoise>k__BackingField: 6
-  <PoisePerSecond>k__BackingField: 0.2
   <MoveSpeed>k__BackingField: 2
   <StartPrice>k__BackingField: 30
   <AttackType>k__BackingField: 1
@@ -27,4 +25,14 @@ MonoBehaviour:
     m_Bits: 64
   <RobotName>k__BackingField: 5
   <RobotLevel>k__BackingField: 1
+  <StartPoise>k__BackingField: 6
+  <PoisePerSecond>k__BackingField: 0.2
   <Sprite>k__BackingField: {fileID: 21300000, guid: 3339480a868699b42a9c5574dd7b0e54, type: 3}
+  _translater:
+    _description:
+    - LangCode: ru
+      Description: "\u0421\u043F\u0438\u0434\u0441\u0442\u0435\u0440"
+    - LangCode: en
+      Description: Speedster
+    - LangCode: tr
+      Description: "S\xFCrat "

@@ -22,6 +22,7 @@ public class RobotData : ScriptableObject, IRobotData
     [field: SerializeField] public float StartPoise { get; private set; }
     [field: SerializeField] public float PoisePerSecond { get; private set; }
     [field: SerializeField] public Sprite Sprite { get; private set; }
+    [SerializeField] private TranslateDescriptionContainer _translater;
 
     // Сколько монет реально потрачено на покупку и все апгрейды робота.
     public int TotalSpent { get; private set; }
@@ -57,4 +58,9 @@ public class RobotData : ScriptableObject, IRobotData
     public int GetSellingPrice() => _statsCalculator.GetSellingPrice();
     public float GetUpgradePrice() => _statsCalculator.GetTotalPrice();
     public float GetTotalStability() => _statsCalculator.GetTotalStability();
+
+    public string GetName(string langCode)
+    {
+        return _translater.GetDescription(langCode);
+    }
 }
