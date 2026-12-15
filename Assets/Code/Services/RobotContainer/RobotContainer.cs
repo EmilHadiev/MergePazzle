@@ -11,6 +11,8 @@ public class RobotContainer : IRobotContainer
     public event Action LeftContainerEmpty;
     public event Action RightContainerEmpty;
 
+    public IReadOnlyList<IRobot> Robots => _robots;
+
     private int _leftCount;
     private int _rightCount;
 

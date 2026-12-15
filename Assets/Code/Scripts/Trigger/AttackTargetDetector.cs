@@ -59,7 +59,7 @@ public class AttackTargetDetector : MonoBehaviour
         _targets.RemoveAll(IsDestroyed);
 
         if (_targets.Count == 0)
-            _stateMachine.SwitchTo<StubState>();
+            _stateMachine.SwitchTo<RobotMoveState>();
     }
 
     private bool IsEnemy(Collider collider)

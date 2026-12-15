@@ -14,6 +14,7 @@ using Zenject;
 [RequireComponent(typeof(RobotDeleter))]
 [RequireComponent(typeof(RobotLifter))]
 [RequireComponent(typeof(RobotStability))]
+[RequireComponent(typeof(RobotTargetSelector))]
 public class Robot : MonoBehaviour, IRobot
 {
     [SerializeField] private CharacterAnimator _animator;
@@ -23,10 +24,12 @@ public class Robot : MonoBehaviour, IRobot
     [SerializeField] private RobotUpgrader _upgrader;
     [SerializeField] private RobotDeleter _deleter;
     [SerializeField] private RobotStability _stability;
+    [SerializeField] private RobotTargetSelector _selector;
 
     private RobotData _data;
 
     public ICharacterAnimator Animator => _animator;
+    public IMover Mover => _mover;
     public IRobotData Data => _data;
     public IRobotBehaviourStateMachine StateMachine { get; private set; }
 
@@ -45,6 +48,7 @@ public class Robot : MonoBehaviour, IRobot
         _upgrader ??= GetComponent<RobotUpgrader>();
         _deleter ??= GetComponent<RobotDeleter>();
         _stability ??= GetComponent<RobotStability>();
+        _selector ??= GetComponent<RobotTargetSelector>();
     }
 
     private void Awake()
@@ -60,10 +64,12 @@ public class Robot : MonoBehaviour, IRobot
     }
 
     [Inject]
-    public void Construct(IEnumerable<RobotData> data)
+    public void Construct(IEnumerable<RobotData> data, IRobotContainer container)
     {
         var tmpData = data.First(n => n.RobotName == _robotName);
         _data = Instantiate(tmpData);
+
+        _selector.Init(this, container);
     }
 
     public void SetSide(RobotSide side)

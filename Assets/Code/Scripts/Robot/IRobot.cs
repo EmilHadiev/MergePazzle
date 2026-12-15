@@ -1,6 +1,7 @@
 ﻿public interface IRobot
 {
     ICharacterAnimator Animator { get; }
+    IMover Mover { get; }
     IRobotBehaviourStateMachine StateMachine { get; }
     IRobotData Data { get; }
     IRobotUpgrader Upgrader { get; }
