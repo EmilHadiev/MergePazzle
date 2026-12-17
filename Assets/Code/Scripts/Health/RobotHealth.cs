@@ -12,7 +12,7 @@ public class RobotHealth : MonoBehaviour, IHealth
     private IRobotData _data;
     private IRobotUpgrader _upgrader;
 
-    private bool IsDead => _health <= 0;
+    public bool IsDead => _health <= 0f;
 
     public event Action<float, float> HealthChanged;
     public event Action<float> DamageTaked;
@@ -63,6 +63,7 @@ public class RobotHealth : MonoBehaviour, IHealth
 
     private void OnKill()
     {
+        _health = 0f;
         Died?.Invoke();
     }
 

@@ -16,6 +16,8 @@ public class DefaultHealth : MonoBehaviour, IHealth
         _maxHealth = _healthPoints;
     }
 
+    public bool IsDead => _healthPoints <= 0f;
+
     public void TakeDamage(float damage)
     {
         _healthPoints -= damage;

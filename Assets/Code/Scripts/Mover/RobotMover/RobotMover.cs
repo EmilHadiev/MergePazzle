@@ -4,9 +4,15 @@ public class RobotMover : MonoBehaviour, IMover
 {
     private IMovable _movable;
     private ChaseMoveLogic _chaseLogic;
+    private IRobotContainer _container;
     private Transform _target;
 
     public Transform Transform => transform;
+
+    public void Init(IRobotContainer container)
+    {
+        _container = container;
+    }
 
     private void Start()
     {
@@ -14,7 +20,7 @@ public class RobotMover : MonoBehaviour, IMover
         var data = robot.Data;
         var animator = robot.Animator;
 
-        _chaseLogic = new ChaseMoveLogic(transform, data, animator, _target);
+        _chaseLogic = new ChaseMoveLogic(transform, robot, data, animator, _container, _target);
         _movable = _chaseLogic;
         StopMoving();
     }

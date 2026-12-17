@@ -93,9 +93,25 @@ public class RobotTargetSelector : MonoBehaviour
         if (robot.Side == _owner.Side)
             return false;
 
+        if (IsInContainer(robot) == false)
+            return false;
+
         Transform targetTransform = robot.Mover?.Transform;
 
         return targetTransform != null && targetTransform.gameObject.activeInHierarchy;
+    }
+
+    private bool IsInContainer(IRobot robot)
+    {
+        IReadOnlyList<IRobot> robots = _container.Robots;
+
+        for (int i = 0; i < robots.Count; i++)
+        {
+            if (ReferenceEquals(robots[i], robot))
+                return true;
+        }
+
+        return false;
     }
 
     private float GetSqrDistance(IRobot robot)

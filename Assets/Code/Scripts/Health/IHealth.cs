@@ -2,6 +2,8 @@
 
 public interface IHealth
 {
+    bool IsDead { get; }
+
     event Action<float> DamageTaked;
     event Action Died;
     /// <summary>

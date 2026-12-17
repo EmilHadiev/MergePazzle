@@ -41,7 +41,7 @@ public class MeleeAttackSensor : AttackSensor
 
     protected override void OnTargetDetected(Collider target)
     {
-        if (IsOwner(target))
+        if (IsFriendly(target) || IsDead(target))
             return;
 
         TargetDetected?.Invoke(target);
@@ -49,18 +49,28 @@ public class MeleeAttackSensor : AttackSensor
 
     protected override void OnTargetLost(Collider target)
     {
-        if (IsOwner(target))
+        if (IsFriendly(target))
             return;
 
         TargetLost?.Invoke(target);
     }
 
-    private bool IsOwner(Collider other)
+    private bool IsDead(Collider other)
+    {
+        IHealth health = other.GetComponentInParent<IHealth>();
+        return health != null && health.IsDead;
+    }
+
+    private bool IsFriendly(Collider other)
     {
         if (_owner == null)
             _owner = GetComponentInParent<IRobot>();
 
-        return _owner != null && other.GetComponentInParent<IRobot>() == _owner;
+        if (_owner == null)
+            return false;
+
+        IRobot otherRobot = other.GetComponentInParent<IRobot>();
+        return otherRobot != null && (otherRobot == _owner || otherRobot.Side == _owner.Side);
     }
 
     private void SetZoneOptions(SphereCollider collider, float attackRadius)

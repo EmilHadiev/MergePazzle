@@ -8,12 +8,15 @@ public class RobotBehaviourStateMachine : IRobotBehaviourStateMachine
     private IRobotBehaviourState _currentState;
     private IRobotBehaviourState _previousState;
 
+    public IRobotBehaviourState CurrentState => _currentState;
+
     public RobotBehaviourStateMachine(IAttackPerformer attackable, IMover mover, RobotDeleterAndUpgraderView viewer, AttackSensor attackSensor)
     {
         _states = new Dictionary<Type, IRobotBehaviourState>();
         _states.Add(typeof(RobotAttackState), new RobotAttackState(attackable));
         _states.Add(typeof(RobotMoveState), new RobotMoveState(mover));
         _states.Add(typeof(IdleState), new IdleState(viewer, attackSensor));
+        _states.Add(typeof(DeadState), new DeadState(attackable, mover, attackSensor));
         _states.Add(typeof(StubState), new StubState());
     }
 

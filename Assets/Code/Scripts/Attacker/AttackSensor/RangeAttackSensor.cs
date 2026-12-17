@@ -78,7 +78,12 @@ public class RangeAttackSensor : AttackSensor
             return false;
 
         IRobot robot = collider.GetComponentInParent<IRobot>();
-        return robot != null && robot.Side == _owner.Side;
+
+        if (robot != null && (_owner == null || robot == _owner || robot.Side == _owner.Side))
+            return true;
+
+        IHealth health = collider.GetComponentInParent<IHealth>();
+        return health != null && health.IsDead;
     }
 
     protected override void OnTargetDetected(Collider target)

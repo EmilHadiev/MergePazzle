@@ -69,6 +69,7 @@ public class Robot : MonoBehaviour, IRobot
         var tmpData = data.First(n => n.RobotName == _robotName);
         _data = Instantiate(tmpData);
 
+        _mover.Init(container);
         _selector.Init(this, container);
     }
 

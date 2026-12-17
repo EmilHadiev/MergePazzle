@@ -34,7 +34,12 @@ public class MeleeAttackLogic : IAttackLogic
 
         for (int i = 0; i < targetCount; i++)
         {
-            if (_owner != null && _targets[i].GetComponentInParent<IRobot>() == _owner)
+            IRobot targetRobot = _targets[i].GetComponentInParent<IRobot>();
+
+            if (_owner != null && targetRobot == _owner)
+                continue;
+
+            if (_owner != null && targetRobot != null && targetRobot.Side == _owner.Side)
                 continue;
 
             if (_targets[i].TryGetComponent(out IHealth health))

@@ -47,7 +47,7 @@ public class AttackTargetDetector : MonoBehaviour
         bool isFirstTarget = _targets.Count == 0;
         _targets.Add(collider);
 
-        if (isFirstTarget)
+        if (isFirstTarget && _stateMachine.CurrentState is RobotMoveState)
             _stateMachine.SwitchTo<RobotAttackState>();
     }
 
@@ -58,7 +58,7 @@ public class AttackTargetDetector : MonoBehaviour
 
         _targets.RemoveAll(IsDestroyed);
 
-        if (_targets.Count == 0)
+        if (_targets.Count == 0 && _stateMachine.CurrentState is RobotAttackState)
             _stateMachine.SwitchTo<RobotMoveState>();
     }
 
@@ -66,12 +66,13 @@ public class AttackTargetDetector : MonoBehaviour
     {
         IRobot otherRobot = collider.GetComponentInParent<IRobot>();
 
-        if (otherRobot == null)
-            return true;
-
-        if (_robot != null && otherRobot == _robot)
+        if (otherRobot == null || _robot == null)
             return false;
 
-        return otherRobot.Side != _robot.Side;
+        if (otherRobot == _robot || otherRobot.Side == _robot.Side)
+            return false;
+
+        IHealth health = collider.GetComponentInParent<IHealth>();
+        return health == null || health.IsDead == false;
     }
 }
