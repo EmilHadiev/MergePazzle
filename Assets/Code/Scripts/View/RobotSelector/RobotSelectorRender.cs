@@ -43,7 +43,6 @@ public class RobotSelectorRender : MonoBehaviour
         _health.text = Convert.ToInt32(data.GetTotalHealth()).ToString();
         _damage.text = GetDPS(data.GetTotalDamage(), data.StartAttackSpeed);
         _name.text = data.GetName(_data.Language);
-        Debug.Log(_data.Language + " lang");
         //_attackSpeed.text = GetDPS(data.GetTotalDamage(), data.StartAttackSpeed);
         _price.text = data.StartPrice.ToString();
         ShowAttackType(data.AttackType);

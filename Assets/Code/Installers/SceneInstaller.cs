@@ -30,7 +30,7 @@ public class SceneInstaller : MonoInstaller
 
         Container.Bind<AiDifficultyConfig>().FromInstance(_config).AsSingle();
         Container.BindInterfacesTo<AiBudget>().AsSingle();
-        Container.BindInterfacesAndSelfTo<RobotAiController>().AsSingle().NonLazy();
+        Container.BindInterfacesAndSelfTo<RobotAiBuildSystem>().AsSingle().NonLazy();
     }
 
     private void BindRobotTracker()
