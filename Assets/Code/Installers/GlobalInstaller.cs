@@ -5,6 +5,7 @@ using Zenject;
 public class GlobalInstaller : MonoInstaller
 {
     [SerializeField] private RobotData[] _robotsData;
+    [SerializeField] private AiDifficultyConfig _config;
 
     public override void InstallBindings()
     {

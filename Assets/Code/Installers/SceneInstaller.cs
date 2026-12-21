@@ -4,6 +4,7 @@ using Zenject;
 public class SceneInstaller : MonoInstaller
 {
     [SerializeField] private RobotSeter _robotSeter;
+    [SerializeField] private AiDifficultyConfig _config;
 
     public override void InstallBindings()
     {
@@ -13,6 +14,23 @@ public class SceneInstaller : MonoInstaller
         BindRobotContainer();
         BindRobotSeter();
         BindRobotTracker();
+        BindAi();
+    }
+
+    private void BindAi()
+    {
+        if (_config == null)
+        {
+            Debug.LogError(
+                $"{nameof(SceneInstaller)}: {nameof(AiDifficultyConfig)} is not assigned",
+                this);
+
+            return;
+        }
+
+        Container.Bind<AiDifficultyConfig>().FromInstance(_config).AsSingle();
+        Container.BindInterfacesTo<AiBudget>().AsSingle();
+        Container.BindInterfacesAndSelfTo<RobotAiController>().AsSingle().NonLazy();
     }
 
     private void BindRobotTracker()

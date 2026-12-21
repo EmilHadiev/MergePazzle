@@ -1337,6 +1337,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _robotSeter: {fileID: 1956825702}
+  _config: {fileID: 11400000, guid: 6b54944aa975a0a44999f26f98663af8, type: 2}
 --- !u!1 &688653067
 GameObject:
   m_ObjectHideFlags: 0
