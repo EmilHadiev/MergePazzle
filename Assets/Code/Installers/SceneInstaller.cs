@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using Zenject;
 
@@ -14,7 +15,13 @@ public class SceneInstaller : MonoInstaller
         BindRobotContainer();
         BindRobotSeter();
         BindRobotTracker();
+        BindCellRegistry();
         BindAi();
+    }
+
+    private void BindCellRegistry()
+    {
+        Container.Bind<CellRegistry>().AsSingle();
     }
 
     private void BindAi()

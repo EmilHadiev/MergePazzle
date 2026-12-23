@@ -15,6 +15,7 @@ public class MapGenerator : MonoBehaviour
     [SerializeField, Min(0f)] private float _spacing = 0.1f;
 
     [Inject] private IFactory _factory;
+    [Inject] private CellRegistry _cellRegistry;
 
     private void OnValidate()
     {
@@ -68,6 +69,8 @@ public class MapGenerator : MonoBehaviour
 
                     if (_cells[index])
                         cell.Lock();
+
+                    _cellRegistry.Add(cell);
                 }
             }
         }
