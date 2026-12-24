@@ -15,6 +15,29 @@ public class AiDifficultyConfig : ScriptableObject
     [Tooltip("Максимальный запас монет AI")]
     [SerializeField, Min(0)] private int _maxBudget = 300;
 
+    [Header("Состав Easy AI")]
+    [Tooltip("Минимальное количество ближних роботов")]
+    [SerializeField, Min(0)] private int _minMelee = 2;
+    [Tooltip("Минимальное количество дальних роботов")]
+    [SerializeField, Min(0)] private int _minRanged = 2;
+
+    [Header("Выбор роботов")]
+    [Tooltip("Сколько лучших по эффективности роботов участвует в случайном выборе")]
+    [SerializeField, Range(1, 5)] private int _choicePoolSize = 2;
+
+    [Header("Лимиты Easy AI")]
+    [Tooltip("Максимальное количество роботов AI на поле")]
+    [SerializeField, Min(1)] private int _maxRobots = 6;
+    [Tooltip("Максимум одинаковых роботов одного типа")]
+    [SerializeField, Min(1)] private int _maxCopiesPerRobot = 2;
+
+    public int MaxRobots => _maxRobots;
+    public int MaxCopiesPerRobot => _maxCopiesPerRobot;
+
+    public int MinMelee => _minMelee;
+    public int MinRanged => _minRanged;
+    public int ChoicePoolSize => _choicePoolSize;
+
     public AiDifficulty Difficulty => difficulty;
     public int StartBudget => _startBudget;
     public int IncomePerBattle => _incomePerBattle;
@@ -25,5 +48,10 @@ public class AiDifficultyConfig : ScriptableObject
         _startBudget = Mathf.Max(0, _startBudget);
         _incomePerBattle = Mathf.Max(0, _incomePerBattle);
         _maxBudget = Mathf.Max(_startBudget, _maxBudget);
+        _minMelee = Mathf.Max(0, _minMelee);
+        _minRanged = Mathf.Max(0, _minRanged);
+        _choicePoolSize = Mathf.Clamp(_choicePoolSize, 1, 5);
+        _maxRobots = Mathf.Max(1, _maxRobots);
+        _maxCopiesPerRobot = Mathf.Max(1, _maxCopiesPerRobot);
     }
 }
