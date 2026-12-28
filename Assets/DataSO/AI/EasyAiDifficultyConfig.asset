@@ -12,7 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42de8207eaba0aa4a8309f2da46a2b36, type: 3}
   m_Name: EasyAiDifficultyConfig
   m_EditorClassIdentifier: 
-  _diffucult: 0
-  _startBudged: 100
+  difficulty: 1
+  _startBudget: 100
   _incomePerBattle: 50
   _maxBudget: 300
+  _minMelee: 2
+  _minRanged: 2
+  _choicePoolSize: 2
+  _maxRobots: 6
+  _maxCopiesPerRobot: 2
+  _mediumCounterBonus: 1

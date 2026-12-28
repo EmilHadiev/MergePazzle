@@ -15,6 +15,7 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
     private readonly IRobotContainer _container;
     private readonly CellRegistry _cellRegistry;
     private readonly IEnumerable<RobotData> _catalog;
+    private readonly PlayerCombatProfileService _playerProfile;
 
     private bool _isPlacing;
     private bool _hasPlacedInitialRobot;
@@ -23,7 +24,7 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
 
     public RobotAiBuildSystem(AiDifficultyConfig config, IAiBudget budget, ICombatSystem combat, 
         IRobotFactory factory, IRobotContainer container, 
-        CellRegistry registry, IEnumerable<RobotData> data)
+        CellRegistry registry, PlayerCombatProfileService playerProfile, IEnumerable<RobotData> data)
     {
         _config = config;
         _budget = budget;
@@ -32,6 +33,7 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
         _container = container;
         _cellRegistry = registry;
         _catalog = data;
+        _playerProfile = playerProfile;
     }
 
     public void Initialize()
@@ -118,13 +120,44 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
 
     private AttackType? GetRequiredAttackType()
     {
-        if (CountAiRobots(AttackType.Melee) < _config.MinMelee)
+        if (CountAiRobots(AttackType.Melee) < GetTargetMin(AttackType.Melee))
             return AttackType.Melee;
 
-        if (CountAiRobots(AttackType.Range) < _config.MinRanged)
+        if (CountAiRobots(AttackType.Range) < GetTargetMin(AttackType.Range))
             return AttackType.Range;
 
         return null;
+    }
+
+    private int GetTargetMin(AttackType type)
+    {
+        int target = type == AttackType.Melee
+            ? _config.MinMelee
+            : _config.MinRanged;
+
+        if (_config.Difficulty != AiDifficulty.Medium || _config.MediumCounterBonus == 0)
+            return target;
+
+        PlayerCombatProfileData profile = _playerProfile.Current;
+
+        int advantage = type == AttackType.Melee
+            ? profile.RangedCount - profile.MeleeCount
+            : profile.MeleeCount - profile.RangedCount;
+
+        if (advantage <= 0)
+            return target;
+
+        AttackType otherType = type == AttackType.Melee
+            ? AttackType.Range
+            : AttackType.Melee;
+
+        int otherMin = otherType == AttackType.Melee
+            ? _config.MinMelee
+            : _config.MinRanged;
+
+        int maxForType = Mathf.Max(target, _config.MaxRobots - otherMin);
+
+        return Mathf.Min(target + _config.MediumCounterBonus, maxForType);
     }
 
     private int CountAiRobots(AttackType attackType)
@@ -246,6 +279,14 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
         _hasActiveCombat = false;
         _budget.AddBattleIncome();
         Debug.Log($"[AI] Battle ended. Budget: {_budget.Money}/{_budget.MaxBudget}");
+        if (_config.Difficulty == AiDifficulty.Medium)
+        {
+            Debug.Log(
+                $"[AI] Medium target composition: " +
+                $"melee={GetTargetMin(AttackType.Melee)}, " +
+                $"ranged={GetTargetMin(AttackType.Range)}. " +
+                $"Player: {_playerProfile.Current}");
+        }
         ContinueBuildCycleAsync().Forget();
     }
 

@@ -31,12 +31,18 @@ public class AiDifficultyConfig : ScriptableObject
     [Tooltip("Максимум одинаковых роботов одного типа")]
     [SerializeField, Min(1)] private int _maxCopiesPerRobot = 2;
 
+    [Header("Адаптация Medium AI")]
+    [Tooltip("На сколько Medium AI увеличивает минимум контр-роботов при перевесе игрока")]
+    [SerializeField, Range(0, 2)] private int _mediumCounterBonus = 1;
+
     public int MaxRobots => _maxRobots;
     public int MaxCopiesPerRobot => _maxCopiesPerRobot;
 
     public int MinMelee => _minMelee;
     public int MinRanged => _minRanged;
     public int ChoicePoolSize => _choicePoolSize;
+
+    public int MediumCounterBonus => _mediumCounterBonus;
 
     public AiDifficulty Difficulty => difficulty;
     public int StartBudget => _startBudget;
@@ -53,5 +59,6 @@ public class AiDifficultyConfig : ScriptableObject
         _choicePoolSize = Mathf.Clamp(_choicePoolSize, 1, 5);
         _maxRobots = Mathf.Max(1, _maxRobots);
         _maxCopiesPerRobot = Mathf.Max(1, _maxCopiesPerRobot);
+        _mediumCounterBonus = Mathf.Clamp(_mediumCounterBonus, 0, 2);
     }
 }
