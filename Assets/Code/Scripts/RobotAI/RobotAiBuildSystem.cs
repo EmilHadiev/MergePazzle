@@ -6,6 +6,8 @@ using Zenject;
 
 public class RobotAiBuildSystem : IInitializable, IDisposable
 {
+    private const float StartLevelStatCoefficient = 0.5f;
+
     private readonly AiDifficultyConfig _config;
     private readonly IAiBudget _budget;
     private readonly ICombatSystem _combatSystem;
@@ -39,7 +41,7 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
         _combatSystem.CombatEnded += OnCombatEnded;
         _cellRegistry.Changed += OnCellsChanged;
 
-        TryPlaceRobot();
+        TryPlaceRobot(true);
     }
 
     public void Dispose()
@@ -54,32 +56,33 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
         if (_hasPlacedInitialRobot)
             return;
 
-        TryPlaceRobot();
+        TryPlaceRobot(true);
     }
 
-    private void TryPlaceRobot(bool keepBuilding = false)
+    private bool TryPlaceRobot(bool keepBuilding = false)
     {
         if (_isPlacing)
-            return;
+            return true;
 
         if (CountAiRobots() >= _config.MaxRobots)
-            return;
+            return false;
 
         RobotData robot = GetBestRobot(GetRequiredAttackType());
 
         if (robot == null)
-            return;
+            return false;
 
         Cell cell = GetBestCell(robot);
 
         if (cell == null)
-            return;
+            return false;
 
         if (_budget.TrySpend(robot.StartPrice) == false)
-            return;
+            return false;
 
         _isPlacing = true;
         PlaceRobotAsync(robot, cell, keepBuilding).Forget();
+        return true;
     }
 
     private int CountAiRobots()
@@ -144,7 +147,7 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
     {
         var candidates = new List<RobotData>();
 
-        foreach (var robot in _catalog)
+        foreach (RobotData robot in _catalog)
         {
             if (robot == null || robot.StartPrice > _budget.Money)
                 continue;
@@ -161,6 +164,30 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
         if (candidates.Count == 0)
             return null;
 
+        if (requiredType.HasValue)
+        {
+            int minPrice = int.MaxValue;
+
+            foreach (RobotData robot in candidates)
+            {
+                if (robot.StartPrice < minPrice)
+                    minPrice = robot.StartPrice;
+            }
+
+            RobotData bestCheapest = null;
+
+            foreach (RobotData robot in candidates)
+            {
+                if (robot.StartPrice != minPrice)
+                    continue;
+
+                if (bestCheapest == null || GetEfficiency(robot) > GetEfficiency(bestCheapest))
+                    bestCheapest = robot;
+            }
+
+            return bestCheapest;
+        }
+
         candidates.Sort((a, b) => GetEfficiency(b).CompareTo(GetEfficiency(a)));
 
         int poolSize = Mathf.Min(_config.ChoicePoolSize, candidates.Count);
@@ -169,9 +196,12 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
 
     private float GetEfficiency(RobotData robot)
     {
-        float damagePerSecond = robot.StartDamage * robot.StartAttackSpeed;
-        float value = robot.StartHealth + damagePerSecond;
-        return value / Mathf.Max(1, robot.StartPrice);
+        float health = robot.StartHealth * StartLevelStatCoefficient;
+
+        float damagePerSecond =
+            robot.StartDamage * StartLevelStatCoefficient * robot.StartAttackSpeed;
+
+        return (health + damagePerSecond) / Mathf.Max(1, robot.StartPrice);
     }
 
     private Cell GetBestCell(RobotData robot)
@@ -216,7 +246,128 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
         _hasActiveCombat = false;
         _budget.AddBattleIncome();
         Debug.Log($"[AI] Battle ended. Budget: {_budget.Money}/{_budget.MaxBudget}");
-        TryPlaceRobot(true);
+        ContinueBuildCycleAsync().Forget();
+    }
+
+    private async UniTaskVoid ContinueBuildCycleAsync()
+    {
+        await UniTask.Yield();
+
+        while (TryUpgradeIfProfitable())
+        {
+        }
+
+        if (TryPlaceRobot(true) == false)
+        {
+            while (TryUpgradeRobot())
+            {
+            }
+        }
+    }
+
+    private float GetUpgradeEfficiency(IRobot robot, int price)
+    {
+        int level = Mathf.Max(1, robot.Data.RobotLevel);
+
+        float healthGain = robot.Data.GetTotalHealth() / level;
+        float damageGain = robot.Data.GetTotalDamage() / level;
+
+        float gain = healthGain + damageGain * robot.Data.StartAttackSpeed;
+
+        return gain / Mathf.Max(1, price);
+    }
+
+    private IRobot GetBestUpgrade(out int price, out float efficiency)
+    {
+        IRobot bestRobot = null;
+        price = 0;
+        efficiency = 0f;
+
+        foreach (IRobot robot in _container.Robots)
+        {
+            if (robot == null || robot.Side != RobotSide.Right || robot.Data == null)
+                continue;
+
+            int upgradePrice = Convert.ToInt32(robot.Data.GetUpgradePrice());
+
+            if (upgradePrice > _budget.Money)
+                continue;
+
+            float score = GetUpgradeEfficiency(robot, upgradePrice);
+
+            if (bestRobot == null || score > efficiency)
+            {
+                bestRobot = robot;
+                price = upgradePrice;
+                efficiency = score;
+            }
+        }
+
+        return bestRobot;
+    }
+
+    private float GetBestNewRobotEfficiency()
+    {
+        float best = 0f;
+
+        foreach (RobotData robot in _catalog)
+        {
+            if (robot == null || robot.StartPrice > _budget.Money)
+                continue;
+
+            if (CountAiRobots(robot.RobotName) >= _config.MaxCopiesPerRobot)
+                continue;
+
+            float efficiency = GetEfficiency(robot);
+
+            if (efficiency > best)
+                best = efficiency;
+        }
+
+        return best;
+    }
+
+    private bool TryUpgradeIfProfitable()
+    {
+        if (GetRequiredAttackType().HasValue)
+            return false;
+
+        IRobot robot = GetBestUpgrade(out int price, out float upgradeEfficiency);
+
+        if (robot == null)
+            return false;
+
+        float newRobotEfficiency = GetBestNewRobotEfficiency();
+
+        if (upgradeEfficiency <= newRobotEfficiency)
+            return false;
+
+        return ExecuteUpgrade(robot, price);
+    }
+
+    private bool TryUpgradeRobot()
+    {
+        IRobot robot = GetBestUpgrade(out int price, out float _);
+
+        if (robot == null)
+            return false;
+
+        return ExecuteUpgrade(robot, price);
+    }
+
+    private bool ExecuteUpgrade(IRobot robot, int price)
+    {
+        int moneyBefore = _budget.Money;
+        robot.Upgrader.TryUpgrade();
+
+        if (_budget.Money == moneyBefore)
+            return false;
+
+        Debug.Log(
+            $"[AI] Upgraded {robot.Data.RobotName} to level {robot.Data.RobotLevel} " +
+            $"for {price}. Budget: {_budget.Money}/{_budget.MaxBudget}");
+
+        return true;
     }
 
     private async UniTaskVoid PlaceRobotAsync(RobotData robot, Cell cell, bool keepBuilding)
@@ -246,7 +397,7 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
             _isPlacing = false;
 
             if (placed && keepBuilding)
-                TryPlaceRobot(true);
+                ContinueBuildCycleAsync().Forget();
         }
     }
 }
