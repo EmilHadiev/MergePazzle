@@ -56,6 +56,11 @@ public class AiDifficultyConfig : ScriptableObject
 
     public AiDifficulty Difficulty => difficulty;
     public int StartBudget => _startBudget;
+
+    public void SetDifficulty(AiDifficulty value)
+    {
+        difficulty = value;
+    }
     public int IncomePerBattle => _incomePerBattle;
     public int MaxBudget => _maxBudget;
 

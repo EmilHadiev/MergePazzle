@@ -14,7 +14,7 @@ public class PlayerCombatProfileStorage : ScriptableObject
         if (_savedProfile == null)
             _savedProfile = new PlayerCombatProfileData();
 
-        // TODO: здесь позже загрузить _savedProfile из реального сохранения.
+        // TODO: Р·РґРµСЃСЊ РїРѕР·Р¶Рµ Р·Р°РіСЂСѓР·РёС‚СЊ _savedProfile РёР· СЂРµР°Р»СЊРЅРѕРіРѕ СЃРѕС…СЂР°РЅРµРЅРёСЏ.
         Debug.Log($"[AI] Player profile loaded from SO storage: {_savedProfile}");
 
         return _savedProfile;
@@ -27,7 +27,7 @@ public class PlayerCombatProfileStorage : ScriptableObject
 
         _savedProfile = profile;
 
-        // TODO: здесь позже сохранить _savedProfile в реальное хранилище.
+        // TODO: Р·РґРµСЃСЊ РїРѕР·Р¶Рµ СЃРѕС…СЂР°РЅРёС‚СЊ _savedProfile РІ СЂРµР°Р»СЊРЅРѕРµ С…СЂР°РЅРёР»РёС‰Рµ.
         Debug.Log($"[AI] Player profile saved to SO storage: {_savedProfile}");
     }
 }

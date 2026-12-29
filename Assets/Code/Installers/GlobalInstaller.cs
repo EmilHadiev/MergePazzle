@@ -6,6 +6,7 @@ using Zenject;
 public class GlobalInstaller : MonoInstaller
 {
     [SerializeField] private RobotData[] _robotsData;
+    [SerializeField] private AiDifficultyConfig _config;
     [SerializeField] private PlayerCombatProfileStorage _profileStorage;
 
     public override void InstallBindings()
@@ -19,9 +20,29 @@ public class GlobalInstaller : MonoInstaller
 
     private void BindAi()
     {
-        Container.Bind<PlayerCombatProfileStorage>()
-        .FromInstance(_profileStorage)
-        .AsSingle();
+        if (_config == null)
+        {
+            Debug.LogError(
+                $"{nameof(GlobalInstaller)}: {nameof(AiDifficultyConfig)} is not assigned",
+                this);
+        }
+        else
+        {
+            Container.Bind<AiDifficultyConfig>().FromInstance(_config).AsSingle();
+        }
+
+        if (_profileStorage == null)
+        {
+            Debug.LogError(
+                $"{nameof(GlobalInstaller)}: {nameof(PlayerCombatProfileStorage)} is not assigned",
+                this);
+        }
+        else
+        {
+            Container.Bind<PlayerCombatProfileStorage>()
+                .FromInstance(_profileStorage)
+                .AsSingle();
+        }
     }
 
     private void BindEnvirData()

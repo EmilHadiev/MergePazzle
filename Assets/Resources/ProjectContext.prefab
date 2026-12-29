@@ -84,3 +84,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 12e2f1be49f13564f8097336585f716f, type: 2}
   - {fileID: 11400000, guid: 2bf061e65c6d1b04e97054b4716b6bb9, type: 2}
   - {fileID: 11400000, guid: a583f0b3efef2b14b99395383a5759c0, type: 2}
+  _config: {fileID: 11400000, guid: 6b54944aa975a0a44999f26f98663af8, type: 2}
+  _profileStorage: {fileID: 11400000, guid: 0aaefc833cd73aa40b3adbdf5b9a1e3e, type: 2}
