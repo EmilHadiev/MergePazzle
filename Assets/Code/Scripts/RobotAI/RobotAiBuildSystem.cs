@@ -69,7 +69,9 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
         if (CountAiRobots() >= _config.MaxRobots)
             return false;
 
-        RobotData robot = GetBestRobot(GetRequiredAttackType());
+        AttackType? baseRequired = GetBaseRequiredAttackType();
+        AttackType? requiredType = baseRequired ?? GetCounterRequiredAttackType();
+        RobotData robot = GetBestRobot(requiredType, baseRequired.HasValue);
 
         if (robot == null)
             return false;
@@ -118,7 +120,18 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
         return count;
     }
 
-    private AttackType? GetRequiredAttackType()
+    private AttackType? GetBaseRequiredAttackType()
+    {
+        if (CountAiRobots(AttackType.Melee) < _config.MinMelee)
+            return AttackType.Melee;
+
+        if (CountAiRobots(AttackType.Range) < _config.MinRanged)
+            return AttackType.Range;
+
+        return null;
+    }
+
+    private AttackType? GetCounterRequiredAttackType()
     {
         if (CountAiRobots(AttackType.Melee) < GetTargetMin(AttackType.Melee))
             return AttackType.Melee;
@@ -189,7 +202,7 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
         return count;
     }
 
-    private RobotData GetBestRobot(AttackType? requiredType)
+    private RobotData GetBestRobot(AttackType? requiredType, bool pickCheapest)
     {
         var candidates = new List<RobotData>();
 
@@ -210,7 +223,7 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
         if (candidates.Count == 0)
             return null;
 
-        if (requiredType.HasValue)
+        if (requiredType.HasValue && pickCheapest)
         {
             int minPrice = int.MaxValue;
 
@@ -386,7 +399,7 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
 
     private bool TryUpgradeIfProfitable()
     {
-        if (GetRequiredAttackType().HasValue)
+        if (GetBaseRequiredAttackType().HasValue)
             return false;
 
         IRobot robot = GetBestUpgrade(out int price, out float upgradeEfficiency);
