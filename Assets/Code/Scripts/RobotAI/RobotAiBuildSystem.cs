@@ -132,10 +132,12 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
     private int GetTargetMin(AttackType type)
     {
         int target = type == AttackType.Melee
-            ? _config.MinMelee
-            : _config.MinRanged;
+        ? _config.MinMelee
+        : _config.MinRanged;
 
-        if (_config.Difficulty != AiDifficulty.Medium || _config.MediumCounterBonus == 0)
+        int counterBonus = GetCounterBonus();
+
+        if (counterBonus == 0)
             return target;
 
         PlayerCombatProfileData profile = _playerProfile.Current;
@@ -157,8 +159,19 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
 
         int maxForType = Mathf.Max(target, _config.MaxRobots - otherMin);
 
-        return Mathf.Min(target + _config.MediumCounterBonus, maxForType);
+        return Mathf.Min(target + counterBonus, maxForType);
     }
+
+    private int GetCounterBonus()
+    {
+        return _config.Difficulty switch
+        {
+            AiDifficulty.Medium => _config.MediumCounterBonus,
+            AiDifficulty.Hard => _config.HardCounterBonus,
+            _ => 0
+        };
+    }
+
 
     private int CountAiRobots(AttackType attackType)
     {
@@ -223,6 +236,9 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
 
         candidates.Sort((a, b) => GetEfficiency(b).CompareTo(GetEfficiency(a)));
 
+        if (_config.Difficulty == AiDifficulty.Hard)
+            return candidates[0];
+
         int poolSize = Mathf.Min(_config.ChoicePoolSize, candidates.Count);
         return candidates[UnityEngine.Random.Range(0, poolSize)];
     }
@@ -279,10 +295,10 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
         _hasActiveCombat = false;
         _budget.AddBattleIncome();
         Debug.Log($"[AI] Battle ended. Budget: {_budget.Money}/{_budget.MaxBudget}");
-        if (_config.Difficulty == AiDifficulty.Medium)
+        if (_config.Difficulty != AiDifficulty.Easy)
         {
             Debug.Log(
-                $"[AI] Medium target composition: " +
+                $"[AI] {_config.Difficulty} target composition: " +
                 $"melee={GetTargetMin(AttackType.Melee)}, " +
                 $"ranged={GetTargetMin(AttackType.Range)}. " +
                 $"Player: {_playerProfile.Current}");
@@ -380,10 +396,17 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
 
         float newRobotEfficiency = GetBestNewRobotEfficiency();
 
-        if (upgradeEfficiency <= newRobotEfficiency)
+        if (upgradeEfficiency * GetUpgradePriority() <= newRobotEfficiency)
             return false;
 
         return ExecuteUpgrade(robot, price);
+    }
+
+    private float GetUpgradePriority()
+    {
+        return _config.Difficulty == AiDifficulty.Hard
+            ? _config.HardUpgradePriority
+            : 1f;
     }
 
     private bool TryUpgradeRobot()

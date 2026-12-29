@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
@@ -5,6 +6,7 @@ using Zenject;
 public class GlobalInstaller : MonoInstaller
 {
     [SerializeField] private RobotData[] _robotsData;
+    [SerializeField] private PlayerCombatProfileStorage _profileStorage;
 
     public override void InstallBindings()
     {
@@ -12,6 +14,14 @@ public class GlobalInstaller : MonoInstaller
         BindRobotsData();
         BindMoneyStorage();
         BindEnvirData();
+        BindAi();
+    }
+
+    private void BindAi()
+    {
+        Container.Bind<PlayerCombatProfileStorage>()
+        .FromInstance(_profileStorage)
+        .AsSingle();
     }
 
     private void BindEnvirData()

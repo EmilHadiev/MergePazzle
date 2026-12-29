@@ -6,20 +6,24 @@ public class PlayerCombatProfileService : IInitializable, IDisposable
 {
     private readonly IRobotContainer _container;
     private readonly ICombatSystem _combatSystem;
+    private readonly PlayerCombatProfileStorage _storage;
 
     public PlayerCombatProfileData Current { get; private set; }
 
-    public PlayerCombatProfileService(IRobotContainer container, ICombatSystem combatSystem)
+    public PlayerCombatProfileService(
+        IRobotContainer container,
+        ICombatSystem combatSystem,
+        PlayerCombatProfileStorage storage)
     {
         _container = container;
         _combatSystem = combatSystem;
-        Current = new PlayerCombatProfileData();
+        _storage = storage;
+        Current = _storage.Load();
     }
 
     public void Initialize()
     {
         _combatSystem.CombatStarted += OnCombatStarted;
-        Refresh();
     }
 
     public void Dispose()
@@ -45,6 +49,7 @@ public class PlayerCombatProfileService : IInitializable, IDisposable
     private void OnCombatStarted()
     {
         Refresh();
+        _storage.Save(Current);
         Debug.Log($"[AI] Player profile before battle: {Current}");
     }
 }

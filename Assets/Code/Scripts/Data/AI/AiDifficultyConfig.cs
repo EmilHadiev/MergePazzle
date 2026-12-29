@@ -35,6 +35,13 @@ public class AiDifficultyConfig : ScriptableObject
     [Tooltip("На сколько Medium AI увеличивает минимум контр-роботов при перевесе игрока")]
     [SerializeField, Range(0, 2)] private int _mediumCounterBonus = 1;
 
+    [Header("Адаптация Hard AI")]
+    [Tooltip("На сколько Hard AI увеличивает минимум контр-роботов при перевесе игрока")]
+    [SerializeField, Range(0, 2)] private int _hardCounterBonus = 2;
+
+    [Tooltip("Множитель выгодности апгрейда Hard AI относительно покупки нового робота")]
+    [SerializeField, Range(1f, 2f)] private float _hardUpgradePriority = 1.2f;
+
     public int MaxRobots => _maxRobots;
     public int MaxCopiesPerRobot => _maxCopiesPerRobot;
 
@@ -43,6 +50,9 @@ public class AiDifficultyConfig : ScriptableObject
     public int ChoicePoolSize => _choicePoolSize;
 
     public int MediumCounterBonus => _mediumCounterBonus;
+
+    public int HardCounterBonus => _hardCounterBonus;
+    public float HardUpgradePriority => _hardUpgradePriority;
 
     public AiDifficulty Difficulty => difficulty;
     public int StartBudget => _startBudget;
@@ -60,5 +70,7 @@ public class AiDifficultyConfig : ScriptableObject
         _maxRobots = Mathf.Max(1, _maxRobots);
         _maxCopiesPerRobot = Mathf.Max(1, _maxCopiesPerRobot);
         _mediumCounterBonus = Mathf.Clamp(_mediumCounterBonus, 0, 2);
+        _hardCounterBonus = Mathf.Clamp(_hardCounterBonus, 0, 2);
+        _hardUpgradePriority = Mathf.Clamp(_hardUpgradePriority, 1f, 2f);
     }
 }
