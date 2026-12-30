@@ -12,10 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9bb8a90e50acb54097236bf5e2cf64d, type: 3}
   m_Name: PlayerCombatProfileStorage
   m_EditorClassIdentifier: 
-  _savedProfile:
-    _meleeCount: 0
-    _rangedCount: 0
-    _totalHealth: 0
-    _totalDps: 0
-    _upgradeCount: 0
-    _maxRobotLevel: 0
+  _maxSnapshots: 5
+  _snapshots: []

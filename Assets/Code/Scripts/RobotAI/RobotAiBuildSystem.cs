@@ -314,7 +314,8 @@ public class RobotAiBuildSystem : IInitializable, IDisposable
                 $"[AI] {_config.Difficulty} target composition: " +
                 $"melee={GetTargetMin(AttackType.Melee)}, " +
                 $"ranged={GetTargetMin(AttackType.Range)}. " +
-                $"Player: {_playerProfile.Current}");
+                $"Player average: {_playerProfile.Current} " +
+                $"(snapshots: {_playerProfile.SnapshotCount})");
         }
         ContinueBuildCycleAsync().Forget();
     }

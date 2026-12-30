@@ -9,6 +9,7 @@ public class PlayerCombatProfileService : IInitializable, IDisposable
     private readonly PlayerCombatProfileStorage _storage;
 
     public PlayerCombatProfileData Current { get; private set; }
+    public int SnapshotCount => _storage.SnapshotCount;
 
     public PlayerCombatProfileService(
         IRobotContainer container,
@@ -18,7 +19,8 @@ public class PlayerCombatProfileService : IInitializable, IDisposable
         _container = container;
         _combatSystem = combatSystem;
         _storage = storage;
-        Current = _storage.Load();
+        _storage.Load();
+        Current = _storage.GetAverageProfile();
     }
 
     public void Initialize()
@@ -31,7 +33,7 @@ public class PlayerCombatProfileService : IInitializable, IDisposable
         _combatSystem.CombatStarted -= OnCombatStarted;
     }
 
-    public void Refresh()
+    private PlayerCombatProfileData CollectSnapshot()
     {
         PlayerCombatProfileData profile = new PlayerCombatProfileData();
 
@@ -43,13 +45,17 @@ public class PlayerCombatProfileService : IInitializable, IDisposable
             profile.Add(robot);
         }
 
-        Current = profile;
+        return profile;
     }
 
     private void OnCombatStarted()
     {
-        Refresh();
-        _storage.Save(Current);
-        Debug.Log($"[AI] Player profile before battle: {Current}");
+        PlayerCombatProfileData snapshot = CollectSnapshot();
+        _storage.Save(snapshot);
+        Current = _storage.GetAverageProfile();
+
+        Debug.Log(
+            $"[AI] Player profile before battle: {snapshot}. " +
+            $"Average profile for AI: {Current} (snapshots: {_storage.SnapshotCount})");
     }
 }

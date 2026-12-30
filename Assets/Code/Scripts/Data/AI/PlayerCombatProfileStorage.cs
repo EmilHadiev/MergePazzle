@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(
@@ -5,19 +7,26 @@ using UnityEngine;
     fileName = nameof(PlayerCombatProfileStorage))]
 public class PlayerCombatProfileStorage : ScriptableObject
 {
-    [SerializeField]
-    private PlayerCombatProfileData _savedProfile =
-        new PlayerCombatProfileData();
+    [Header("Снимки профиля игрока")]
+    [Tooltip("Сколько последних боёв хранится для расчёта среднего профиля")]
+    [SerializeField, Min(1)] private int _maxSnapshots = 5;
 
-    public PlayerCombatProfileData Load()
+    [Tooltip("Последние снимки состава игрока на начало боя. Старые вытесняются новыми")]
+    [SerializeField] private PlayerCombatProfileData[] _snapshots =
+        Array.Empty<PlayerCombatProfileData>();
+
+    public IReadOnlyList<PlayerCombatProfileData> Snapshots => _snapshots;
+    public int SnapshotCount => _snapshots?.Length ?? 0;
+    public int MaxSnapshots => Mathf.Max(1, _maxSnapshots);
+
+    public void Load()
     {
-        if (_savedProfile == null)
-            _savedProfile = new PlayerCombatProfileData();
+        NormalizeSnapshots();
 
-        // TODO: здесь позже загрузить _savedProfile из реального сохранения.
-        Debug.Log($"[AI] Player profile loaded from SO storage: {_savedProfile}");
-
-        return _savedProfile;
+        // TODO: позже загрузить _snapshots из реального сохранения.
+        Debug.Log(
+            $"[AI] Player profile snapshots loaded from SO storage: " +
+            $"{_snapshots.Length}/{MaxSnapshots}");
     }
 
     public void Save(PlayerCombatProfileData profile)
@@ -25,9 +34,76 @@ public class PlayerCombatProfileStorage : ScriptableObject
         if (profile == null)
             return;
 
-        _savedProfile = profile;
+        NormalizeSnapshots();
 
-        // TODO: здесь позже сохранить _savedProfile в реальное хранилище.
-        Debug.Log($"[AI] Player profile saved to SO storage: {_savedProfile}");
+        int maxSnapshots = MaxSnapshots;
+        int keptCount = Mathf.Min(_snapshots.Length, maxSnapshots - 1);
+        int firstKeptIndex = _snapshots.Length - keptCount;
+        PlayerCombatProfileData[] updated = new PlayerCombatProfileData[keptCount + 1];
+
+        for (int i = 0; i < keptCount; i++)
+        {
+            PlayerCombatProfileData snapshot = _snapshots[firstKeptIndex + i];
+            updated[i] = snapshot != null ? snapshot.Clone() : null;
+        }
+
+        updated[keptCount] = profile.Clone();
+        _snapshots = updated;
+
+        // TODO: позже сохранить _snapshots в реальное хранилище.
+        Debug.Log(
+            $"[AI] Player profile snapshot saved to SO storage: {profile}. " +
+            $"Snapshots: {_snapshots.Length}/{MaxSnapshots}");
+    }
+
+    public PlayerCombatProfileData GetAverageProfile()
+    {
+        NormalizeSnapshots();
+        return PlayerCombatProfileData.Average(_snapshots);
+    }
+
+    private void NormalizeSnapshots()
+    {
+        if (_snapshots == null)
+        {
+            _snapshots = Array.Empty<PlayerCombatProfileData>();
+            return;
+        }
+
+        int maxSnapshots = MaxSnapshots;
+        int startIndex = Mathf.Max(0, _snapshots.Length - maxSnapshots);
+        bool needsCleanup = startIndex > 0;
+
+        if (needsCleanup == false)
+        {
+            for (int i = 0; i < _snapshots.Length; i++)
+            {
+                if (_snapshots[i] == null)
+                {
+                    needsCleanup = true;
+                    break;
+                }
+            }
+        }
+
+        if (needsCleanup == false)
+            return;
+
+        List<PlayerCombatProfileData> validSnapshots =
+            new List<PlayerCombatProfileData>(maxSnapshots);
+
+        for (int i = startIndex; i < _snapshots.Length; i++)
+        {
+            if (_snapshots[i] != null)
+                validSnapshots.Add(_snapshots[i]);
+        }
+
+        _snapshots = validSnapshots.ToArray();
+    }
+
+    private void OnValidate()
+    {
+        _maxSnapshots = Mathf.Max(1, _maxSnapshots);
+        NormalizeSnapshots();
     }
 }
